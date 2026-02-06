@@ -4,7 +4,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 import master from "../../../assets/masterball.png"
 import pokeball from "../../../assets/pokeball.png"
-import rareCandy from "../../../assets/rare-candy.png"
+import pokeball_gen3 from "../../../assets/pokeball_gen3.png"
+
 
 const Wrapper = styled.div`
     display: flex;
@@ -79,6 +80,15 @@ function Nav() {
                 >
                     Generation 1
                 </PageLink>
+
+                <BallIcon src={pokeball_gen3} onClick={() => navigate("/pokemon3")}/>
+                <PageLink 
+                    src={master} 
+                    active={location.pathname === "/pokemon3"}
+                    onClick={() => navigate("/pokemon3")}
+                >
+                    Generation 3
+                </PageLink>
                 
                 <BallIcon src={master} onClick={() => navigate("/favourites")}/>
                 <PageLink 
@@ -87,15 +97,6 @@ function Nav() {
                     onClick={() => navigate("/favourites")}
                 >
                     Favourites
-                </PageLink>
-
-                <BallIcon src={rareCandy} onClick={() => navigate("/items")}/>
-                <PageLink
-                    src={master} 
-                    active={location.pathname === "/items"}
-                    onClick={() => navigate("/items")}
-                >
-                    Items
                 </PageLink>
             </Wrapper>
         </div>
